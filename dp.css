@@ -122,7 +122,7 @@ body {
 /* Боковая панель */
 .sidebar {
     position: sticky;
-    top: 140px;
+    top: 120px;
     height: fit-content;
 }
 
@@ -225,6 +225,17 @@ body {
     color: #94a3b8;
 }
 
+.sort-options select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1rem;
+    color: white;
+    font-size: 1rem;
+    backdrop-filter: blur(10px);
+    min-width: 200px;
+}
+
 /* Стили для секций контента */
 .content-section {
     margin-bottom: 3rem;
@@ -234,7 +245,7 @@ body {
     border: 2px solid transparent;
     transition: all 0.3s ease;
     position: relative;
-    width: 80%;
+    width: 100%;
     box-sizing: border-box;
 }
 
@@ -285,7 +296,7 @@ body {
     }
 }
 
-/* Сетка тем - ОДИНАКОВАЯ ДЛЯ ВСЕХ СЕКЦИЙ */
+/* Сетка тем - ПЕРЕМЕЩАЕМ ВЫШЕ и обновляем */
 .topics-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -305,8 +316,6 @@ body {
     position: relative;
     overflow: hidden;
     display: block;
-    height: 100%;
-    min-height: 180px;
 }
 
 .topic-card::before {
@@ -431,6 +440,31 @@ body {
     border-radius: 0 2px 2px 0;
 }
 
+/* Кнопка загрузки */
+.load-more-section {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.load-more-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.load-more-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
 /* Адаптивность для мобильных устройств */
 @media (max-width: 1024px) {
     .content-wrapper {
@@ -440,11 +474,11 @@ body {
     
     .sidebar {
         position: static;
-        order: 1;
+        order: 2;
     }
     
     .main-content {
-        order: 2;
+        order: 1;
     }
     
     .topics-grid {
@@ -466,7 +500,6 @@ body {
     .content-header {
         flex-direction: column;
         align-items: stretch;
-        order: -1;
     }
     
     .search-box {
@@ -495,20 +528,6 @@ body {
     .section-header h2 {
         font-size: 1.3rem;
     }
-    
-    /* Для мобильных - поиск и навигация вверху */
-    .content-wrapper {
-        display: flex;
-        flex-direction: column;
-    }
-    
-    .sidebar {
-        order: 0;
-    }
-    
-    .content-header {
-        order: -1;
-    }
 }
 
 @media (max-width: 480px) {
@@ -518,7 +537,6 @@ body {
     
     .topic-card {
         padding: 1.25rem;
-        min-height: 160px;
     }
     
     .topic-title {
@@ -532,10 +550,5 @@ body {
     
     .section-header h2 {
         font-size: 1.2rem;
-    }
-    
-    .topics-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
     }
 }
